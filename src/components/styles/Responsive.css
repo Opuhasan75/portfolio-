@@ -27,7 +27,7 @@
   .about-section { height: auto; opacity: 1 !important; transform: none !important; }
   .about-me { width: 100%; max-width: none; padding: 24px 0 32px; transform: none !important; }
   .about-me h3 { font-size: 18px; letter-spacing: 3px; }
-  .about-me p { font-size: 17px; line-height: 1.7; font-weight: 400; letter-spacing: 0; word-spacing: normal; }
+  .about-me p { font-size: 17px; line-height: 1.7; font-weight: 300; letter-spacing: 0; word-spacing: normal; }
   .whatIDO { height: auto; display: flex; flex-direction: column; align-items: stretch; padding: 32px 0; }
   .what-box, .what-box:last-child { width: 100%; max-width: none; height: auto; margin: 0; display: block; }
   .what-box h2 { font-size: 38px; line-height: 1.1; margin: 0 0 28px; }
