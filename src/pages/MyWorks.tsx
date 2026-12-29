@@ -1,11 +1,18 @@
 import "../components/styles/Responsive.css";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { config, isExternalLink } from "../config";
 import "./MyWorks.css";
 import WorkImage from "../components/WorkImage";
 import "../components/styles/Work.css";
 
+const ALL = "All";
+const categories = [ALL, ...new Set(config.projects.map((project) => project.category))];
+
 const MyWorks = () => {
+  const [category, setCategory] = useState(ALL);
+  const projects = config.projects.filter((project) => category === ALL || project.category === category);
+
   return (
     <div className="myworks-page">
       <div className="myworks-header">
@@ -18,8 +25,23 @@ const MyWorks = () => {
         <p>A collection of all my projects and creations</p>
       </div>
 
+      <div className="myworks-filters" role="group" aria-label="Filter works by category">
+        {categories.map((name) => (
+          <button
+            key={name}
+            type="button"
+            className="myworks-filter"
+            aria-pressed={name === category}
+            onClick={() => setCategory(name)}
+            data-cursor="disable"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
       <div className="myworks-grid">
-        {config.projects.map((project, index) => {
+        {projects.map((project, index) => {
           const isInternalLink = Boolean(project.link) && !isExternalLink(project.link);
           const cardContent = (
             <>

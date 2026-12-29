@@ -43,6 +43,39 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
+.myworks-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1400px;
+  margin: 0 auto 40px;
+}
+
+.myworks-filter {
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.myworks-filter:hover,
+.myworks-filter:focus-visible {
+  border-color: var(--accentColor);
+  color: #fff;
+}
+
+.myworks-filter[aria-pressed="true"] {
+  background: var(--accentColor);
+  border-color: var(--accentColor);
+  color: #000;
+}
+
 .myworks-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
