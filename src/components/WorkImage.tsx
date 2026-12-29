@@ -42,6 +42,11 @@ const WorkImage = (props: Props) => {
     return <DriveVideo id={driveId} title={props.alt || "Portfolio video"} image={props.image} aspectRatio={props.aspectRatio} />;
   }
 
+  // Videos hosted with the site open in the same full-screen player.
+  if (video.startsWith("/videos/")) {
+    return <DriveVideo src={video} title={props.alt || "Portfolio video"} image={props.image} aspectRatio={props.aspectRatio} />;
+  }
+
   return (
     <div className="work-image">
       {props.link ? (

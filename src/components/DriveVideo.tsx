@@ -2,7 +2,8 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./styles/DriveVideo.css";
 
-export default function DriveVideo({ id, title, image, aspectRatio = 16 / 9 }: { id: string; title: string; image?: string; aspectRatio?: number }) {
+/** Plays a Google Drive video (`id`) or a video file hosted with the site (`src`). */
+export default function DriveVideo({ id, src, title, image, aspectRatio = 16 / 9 }: { id?: string; src?: string; title: string; image?: string; aspectRatio?: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLDivElement>(null);
   const media = useRef<HTMLVideoElement>(null);
@@ -15,7 +16,7 @@ export default function DriveVideo({ id, title, image, aspectRatio = 16 / 9 }: {
     setFailed(false);
     const video = media.current;
     if (video) {
-      video.src = `/api/video?id=${id}`;
+      video.src = src || `/api/video?id=${id}`;
       // Start during the original click, before fullscreen consumes user activation.
       video.play().catch(() => { /* Native controls remain available. */ });
     }
@@ -54,8 +55,8 @@ export default function DriveVideo({ id, title, image, aspectRatio = 16 / 9 }: {
               aria-label={`${title} video`}
               onError={() => setFailed(true)}
             />
-            {failed && <p className="drive-video-error" role="alert">This video could not load. Please try opening it in Google Drive below.</p>}
-            <a className="drive-fallback" href={`https://drive.google.com/file/d/${id}/view`} target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>
+            {failed && <p className="drive-video-error" role="alert">This video could not load. {id ? "Please try opening it in Google Drive below." : "Please try again in a moment."}</p>}
+            {id && <a className="drive-fallback" href={`https://drive.google.com/file/d/${id}/view`} target="_blank" rel="noopener noreferrer">Open in Google Drive ↗</a>}
           </div>
         </dialog>, document.body
       )}
